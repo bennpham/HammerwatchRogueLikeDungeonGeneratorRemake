@@ -29,7 +29,9 @@ export async function installCampaign(
   hammerwatchPath: string,
   campaignName: string,
   files: GeneratedFile[],
-  cleanupFiles: boolean
+  cleanupFiles: boolean,
+  /** how long LevelPacker may run; the app's campaigns pack well inside the default */
+  timeoutMs = 120_000
 ): Promise<ActionResult> {
   if (!hammerwatchPath) {
     return { ok: false, message: 'Set your Hammerwatch install folder first.' }
@@ -64,7 +66,7 @@ export async function installCampaign(
   const args = isWindows ? [campaignName] : [packerPath, campaignName]
 
   const packResult = await new Promise<{ ok: boolean; message: string }>((resolve) => {
-    execFile(command, args, { cwd: editorDir, timeout: 120_000 }, (error) => {
+    execFile(command, args, { cwd: editorDir, timeout: timeoutMs }, (error) => {
       if (error) {
         const hint = isWindows
           ? ''
