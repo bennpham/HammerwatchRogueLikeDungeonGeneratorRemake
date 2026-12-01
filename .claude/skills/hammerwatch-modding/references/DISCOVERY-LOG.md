@@ -5472,6 +5472,12 @@ The `v2` kerbs collide exactly like their plain twins; `e_ledge_crn` has no `v2`
 **Look [EMITTED]:** under a wall set the mesa interior is void under the canyon's roof squares (as every rock tile of the canyon). Under theme h the sea dataset covers every block, so the mesa's cells are painted `h_default` sand on top of it, not left as water; the cliff pieces stand on the rock tiles at its edge. Whether the h cliffs read as a mesa and not a sunken pit from this side is open.
 **Open:** W19 (walk a whole mesa ring on each biome, look for leaks, confirm nothing spawns inside).
 
+## 2026-11-21 - a .txt beside a .hwm in levels/ [UNVERIFIED]
+
+**Tag:** [UNVERIFIED]. The output panel's opt-in "description" checkbox writes `dungeon<seed>_description.txt` into `<Hammerwatch>/levels/` next to the installed `dungeon<seed>.hwm` (and beside an exported folder, or at a zip's root). It is deliberately never inside the campaign folder, so LevelPacker never packs it.
+**Assumption:** the game's level list scans only `*.hwm` and ignores other files in `levels/`. Not yet checked in game.
+**To verify:** install a campaign with the checkbox on, start Hammerwatch, confirm the level list loads and still shows `Dungeon #<seed>` with no error.
+
 ## 2026-12-01 - showcase campaign: hub NPC speech bubbles and merged level chains [EMITTED]
 
 **Tag:** [EMITTED] for everything below; the stock rig it copies is [R] (read from the install, not played from our output). Played check: the owner's in-game pass on the first `npm run showcase -- --install` build.

@@ -162,7 +162,8 @@ async function main(): Promise<void> {
   if (args.install) {
     const hw = process.env.HAMMERWATCH_PATH || DEFAULT_HW
     console.log(`Packing into ${hw} ...`)
-    const result = await installCampaign(hw, args.folder, merged, true, 15 * 60_000)
+    // no <name>_description.txt beside it: the Workshop page carries the blurb
+    const result = await installCampaign(hw, args.folder, merged, true, undefined, 15 * 60_000)
     if (!result.ok) throw new Error(result.message)
     console.log(result.outputPath ?? result.message)
   }
