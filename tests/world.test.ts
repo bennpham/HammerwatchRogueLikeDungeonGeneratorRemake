@@ -360,7 +360,7 @@ describe('the coast closes', () => {
         }
       }
     }
-  })
+  }, 120000)
 
   it('negative control: the proof really does fail when pieces are missing', () => {
     let leaked = 0

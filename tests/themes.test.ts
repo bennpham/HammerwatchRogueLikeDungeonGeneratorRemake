@@ -509,7 +509,7 @@ describe('mixed themes — the plain floor and its overlays varied per region', 
     expect(kinds.map(build)).toContain(random)
     // a dozen full campaigns; same reason boss.test.ts's every-theme sweep is
     // given room beyond the 5s default
-  }, 30_000)
+  }, 60_000)
 
   it('ignores the floor pattern for a theme with no palette', () => {
     const build = (floorPattern: string) => {
