@@ -238,6 +238,13 @@ src/
 │   │   ├── hw2Presets.ts the four Hammerwatch 2 presets: HW2 class bodies
 │   │   │                 at levels 1/10/25/50 + the skill values that carry over
 │   │   └── xml.ts        the tweak XML dialect (separate from xml/)
+│   ├── showcase/         the Workshop demo (scripts/dev/build-showcase.ts),
+│   │                     NOT reachable from the UI and NOT part of
+│   │                     generateDungeon: hub.ts (a hand-placed hub, one
+│   │                     LobbyPortal + hit-to-talk NPC per campaign, no RNG)
+│   │                     and merge.ts (folds whole generated campaigns into
+│   │                     one folder by prefixing level ids, the exits' 
+│   │                     <string name="level"> and level file names)
 │   └── index.ts          generateDungeon() + all public types
 ├── main/                 index.ts (window), ipc.ts (handlers + last-result
 │                         cache), packer.ts (write/pack/install), settings.ts,
@@ -1895,7 +1902,7 @@ Optional chat that turns a description into `parameters.txt` lines. Boundaries:
   body — do not slip it in.
 - **Gate:** `npm run typecheck && npm test` must pass before handing work back.
 - **Real-packer check (opt-in):** `tests/packerPresets.test.ts` packs every preset through `installCampaign` against a real install. PowerShell: `$env:HW_PACKER_TEST='1'; npx vitest run tests/packerPresets.test.ts` (install from `HAMMERWATCH_PATH`, default the Steam path). Skipped otherwise; cleans up after itself.
-- **Dev scripts** (`scripts/dev/*.ts`, run through `scripts/run-ts.mjs`, which bundles with esbuild into the OS temp dir): `node scripts/run-ts.mjs scripts/dev/measure-gold.ts 3` prints, per campaign preset, the coins and diamonds placed on its floors (seeds 1000.., a lower bound: chests, breakables, drops and plate loot are not counted) beside the lobbies' starting gold. Report only; it changes no preset.
+- **Dev scripts** (`scripts/dev/*.ts`, run through `scripts/run-ts.mjs`, which bundles with esbuild into the OS temp dir): `node scripts/run-ts.mjs scripts/dev/measure-gold.ts 3` prints, per campaign preset, the coins and diamonds placed on its floors (seeds 1000.., a lower bound: chests, breakables, drops and plate loot are not counted) beside the lobbies' starting gold. Report only; it changes no preset. `npm run showcase -- [--seed N] [--only ids] [--install]` (`scripts/dev/build-showcase.ts`) builds the Workshop showcase: every stock preset on its own seed with the Dungeon Rebalanced player preset, merged behind one hub (`src/generator/showcase/`), written to `showcase/` (gitignored) with `seeds.txt`, and with `--install` packed into `<HW>/levels/` (`HAMMERWATCH_PATH`, else the Steam path).
 - **Don't add dependencies** without a stated reason; the runtime deps are
   exactly `react`, `react-dom`, `jszip`.
 

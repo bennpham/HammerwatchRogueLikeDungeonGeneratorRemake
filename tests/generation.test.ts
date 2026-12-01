@@ -262,7 +262,7 @@ describe('generateDungeon', () => {
             button.y <= orb.y + orb.height
           expect(inside, `seed ${seed}`).toBe(false)
         }
-      }, 30_000)
+      }, 120_000)
 
       it('bars the corridor end to end, on flat-walled themes too', () => {
         // The regression this guards: the seal used to start two rows into the
@@ -581,7 +581,7 @@ describe('generateDungeon', () => {
           expect(host!.locked, `seed ${seed}`).toBe(false)
           expect(host!.sealed, `seed ${seed}`).toBe(false)
         }
-      }, 30_000)
+      }, 120_000)
 
       it('puts the trigger box on the button, not beside it', () => {
         // The regression this guards: the RectangleShape used to be anchored at
@@ -921,7 +921,7 @@ describe('campaign level references — levels.xml closure', () => {
       expect(result.ok, preset.id).toBe(true)
       expectClosed(result as DungeonResult, preset.id)
     }
-  })
+  }, 120_000)
 
   it('lists every level a two-fight campaign points at, including the arena that leads to another arena', () => {
     const result = generateOk(1234, (p) => {

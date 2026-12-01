@@ -303,6 +303,56 @@ export class NodeObjectEventTrigger extends ScriptNode {
   }
 }
 
+/**
+ * A speech bubble over an object — the stock "hit the NPC and it talks" rig,
+ * transcribed from `campaign2/levels/level_hub.xml` (the desert guard, ids
+ * 137845 -> 137843): an `ObjectEventTrigger{event: 'Hit'}` on a need-sync NPC
+ * doodad, connected to this node, whose `objects` names the same doodad so the
+ * bubble floats over it. Every parameter below is that node's own value except
+ * `width`, which the stock rig varies per line (90..200) and the caller sets.
+ *
+ * `text` may be a literal string as well as a localisation key: the shipped
+ * levels carry both ("Come my\nchildren!" in `level_boss_3.xml`), and a line
+ * break is the two characters `\` `n`, not a real newline. The level dialect
+ * does not escape, so a caller must keep `<`, `>` and `&` out of it.
+ * [EMITTED] by this generator — read from the install, not yet played.
+ */
+export class NodeShowSpeechBubble extends ScriptNode {
+  style = 'menus/speech/normal_speech.xml'
+  text = ''
+  xOffset = 0
+  yOffset = -1.15
+  width = 128
+  layer = 110
+  time = 0
+  private objectIds: number[] = []
+
+  constructor(ctx: GenerationContext, x: number, y: number) {
+    super(ctx, x, y, 'ShowSpeechBubble')
+  }
+
+  /** The object the bubble floats over (an NPC doodad). */
+  connectObject(o: { id: number }): void {
+    this.objectIds.push(o.id)
+  }
+
+  protected getParametersDict(): XMLDictionary {
+    const d = new XMLDictionary('parameters')
+    d.addData(new XMLString('style', this.style))
+    d.addData(new XMLString('text', this.text))
+    const objects = new XMLDictionary('objects')
+    objects.addData(new XMLIntArray('static', this.objectIds))
+    d.addData(objects)
+    d.addData(new XMLFloat('x-offset', this.xOffset))
+    d.addData(new XMLFloat('y-offset', this.yOffset))
+    d.addData(new XMLInt('width', this.width))
+    d.addData(new XMLInt('layer', this.layer))
+    d.addData(new XMLInt('time', this.time))
+    d.addData(new XMLDictionary('execute'))
+    return d
+  }
+}
+
 /** Ported from NodeGameEnd.java */
 export class NodeGameEnd extends ScriptNode {
   text = 'YOU WIN!!'

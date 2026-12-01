@@ -179,7 +179,10 @@ nodes and items by that id, so ids must stay unique within one file.
 `AnnounceText`, `ObjectEventTrigger`, `GlobalEventTrigger`, `TimerTrigger`
 (timer mode and the scatter batch timers), `SpawnObject` (the whole wave and
 wave-pickup rig — one node per spawned copy), `DestroyObject`, `PlaySound`,
-`ShopArea`, `GameEnd`, `DangerArea`, plus the plain `RespawnPlayers`. Nodes
+`ShopArea`, `GameEnd`, `DangerArea`, plus the plain `RespawnPlayers`, and
+`ShowSpeechBubble` (the showcase hub's hit-to-talk NPCs: an
+`ObjectEventTrigger` with event `Hit` on a need-sync `npc_*` doodad; copied
+from the stock hub, `[EMITTED]`, see the 2026-12-01 DISCOVERY-LOG entry). Nodes
 wire to each other by id inside `<dictionary name="shape">` / `element` / … with
 an `<int-arr name="static">` holding the target id. A connection can carry its
 own delay, which is how the invulnerability rig sequences immortal-on, the

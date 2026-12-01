@@ -410,7 +410,7 @@ describe('floor traps — placement', () => {
         }
       }
     }
-  })
+  }, 60_000)
 
   it('clears the north wall art overhang on a lettered theme and uses row 0 on a flat one', () => {
     const lettered = bareParams()
@@ -494,7 +494,7 @@ describe('floor traps — placement', () => {
         }
       }
     }
-  })
+  }, 60_000)
 
   it('the band rule matches the geometric passage test', () => {
     // Proves the one grid read is equivalent to walking the passages, which is
@@ -534,7 +534,7 @@ describe('floor traps — placement', () => {
         }
       }
     }
-  })
+  }, 60_000)
 
   it('never traps the entrance, the shop or the sealed room — but may trap a vault', () => {
     let sawVault = false

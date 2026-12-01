@@ -27,6 +27,7 @@ export type NodeTypeName =
   | 'Variable'
   | 'ChangeVariable'
   | 'CheckVariable'
+  | 'ShowSpeechBubble'
 
 /**
  * Base scripting node (ported from ScriptNode.java). Most subclasses override
