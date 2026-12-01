@@ -95,6 +95,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **A campaign with no floors round-trips through parameters.txt.** An empty `themes=` now reads as no themes instead of one empty theme id, and a file with no `monsters<n>` lines trims the base's floor pools to the level count, so a zero-floor campaign no longer inherits the castle's eight.
 - **A disabled boss arena no longer leaves an `AB1` slot in an exported order.** The loader and the exporter counted its fights even when the boss was off, so the order re-imported with a slot that did not exist.
 - **The app starts again after a fresh `npm install`.** npm skipped Electron's install script, so the Electron binary was never downloaded. `electron@43.8.3` is now allowed to run it.
+- **The Linux AppImage has a proper icon and window association.** It now ships a 512×512 icon, a size Linux desktops look for, in place of the 1254×1254 original, and sets `desktopName` so the taskbar links the running window to its launcher entry. Windows and Mac icons are unchanged. Build the AppImage on Linux: on Windows it fails unless Developer Mode is on, because it needs symlinks.
 - **Slow tests no longer fail on a busy machine.** Four tests that build big worlds or many floors take 13 to 16 seconds and timed out when the suite ran next to other work. They now get 120 seconds, and four 8 to 10 second tests get 60. No test checks anything less.
 
 ### Security

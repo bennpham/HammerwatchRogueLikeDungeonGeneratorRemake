@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "GUI remake of the Hammerwatch Rogue-like Dungeon Generator",
   "main": "out/main/index.js",
+  "desktopName": "hammerwatch-roguelike-dungeon-generator.desktop",
   "author": "bennpham",
   "license": "MIT",
   "private": true,
@@ -41,7 +42,8 @@
     "linux": {
       "target": "AppImage",
       "category": "Game",
-      "icon": "build/icons/icon.png"
+      "icon": "build/icons/linux",
+      "syncDesktopName": true
     }
   },
   "devDependencies": {
